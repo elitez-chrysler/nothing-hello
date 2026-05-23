@@ -1,0 +1,12 @@
+{
+  "name": "nothing-hello",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nothing Phone style Hello World — ELIA-1034 live deploy test",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

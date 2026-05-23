@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>HELLO WORLD — nothing.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --ink:#f4f4f4;
+    --dim:#7a7a7a;
+    --line:#1a1a1a;
+    --red:#ff0033;
+    --dot:#2a2a2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'JetBrains Mono','Space Mono',ui-monospace,monospace;
+    font-weight:300;
+    letter-spacing:.02em;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 0);
+    background-size:14px 14px;
+  }
+  .frame{
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+    padding:32px 28px 48px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  /* top bar */
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:18px;border-bottom:1px solid var(--line);
+    font-size:11px;text-transform:uppercase;color:var(--dim);
+  }
+  .bar .lhs{display:flex;gap:14px;align-items:center}
+  .bar .rhs{display:flex;gap:14px;align-items:center}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+  .pulse{animation:pulse 1.6s infinite ease-in-out}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  /* glyph */
+  .stage{
+    flex:1;display:grid;place-items:center;
+    padding:48px 0;position:relative;
+  }
+  .glyph{
+    position:relative;width:min(72vw,520px);aspect-ratio:1/1;
+    display:grid;place-items:center;
+  }
+  .glyph svg{width:100%;height:100%;display:block}
+  .glyph .ring{
+    position:absolute;inset:0;border:1px dashed #1f1f1f;border-radius:50%;
+    animation:spin 60s linear infinite;
+  }
+  .glyph .ring.inner{inset:14%;border-color:#252525;animation-duration:80s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* headline */
+  .heading{
+    text-align:center;margin-top:36px;
+  }
+  .heading h1{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:clamp(40px,9vw,96px);
+    line-height:1;
+    letter-spacing:.06em;
+  }
+  .heading h1 .glow{color:var(--red);text-shadow:0 0 18px rgba(255,0,51,.55)}
+  .heading p.kicker{
+    margin-top:18px;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.4em;
+  }
+  /* cards */
+  .grid{
+    margin-top:48px;display:grid;gap:14px;
+    grid-template-columns:repeat(3,1fr);
+  }
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{
+    border:1px solid var(--line);
+    background:#0c0c0c;
+    padding:18px;
+    position:relative;
+    min-height:120px;
+  }
+  .card .label{
+    font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--dim);
+  }
+  .card .value{
+    font-family:'JetBrains Mono',monospace;font-weight:500;font-size:18px;margin-top:10px;color:var(--ink);
+  }
+  .card .corner{
+    position:absolute;top:8px;right:8px;width:5px;height:5px;background:var(--red);
+    box-shadow:0 0 10px var(--red);
+  }
+  /* footer */
+  footer{
+    margin-top:40px;border-top:1px solid var(--line);padding-top:14px;
+    display:flex;justify-content:space-between;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.25em;
+  }
+  /* light strip */
+  .strip{
+    position:fixed;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--red),transparent);
+    opacity:.55;animation:slide 4s linear infinite;
+  }
+  @keyframes slide{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}
+  /* dot matrix block */
+  .matrix{
+    display:inline-grid;grid-template-columns:repeat(7,6px);gap:3px;vertical-align:middle;margin-right:10px;
+  }
+  .matrix span{width:6px;height:6px;background:var(--ink);opacity:.85;border-radius:1px}
+  .matrix span.off{opacity:.15}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="bar">
+      <div class="lhs">
+        <span class="dot pulse"></span>
+        <span>nothing/hello-world</span>
+      </div>
+      <div class="rhs">
+        <span>v0.1</span>
+        <span id="clock">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="glyph">
+        <div class="ring"></div>
+        <div class="ring inner"></div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <!-- light strip / glyph -->
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#ff0033" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#ff0033" stop-opacity="1"/>
+              <stop offset="1" stop-color="#ff0033" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+          <circle cx="100" cy="100" r="38" fill="none" stroke="url(#g)" stroke-width="2"/>
+          <circle cx="100" cy="100" r="3" fill="#ff0033"/>
+          <line x1="100" y1="40" x2="100" y2="58" stroke="#f4f4f4" stroke-width="1"/>
+          <line x1="100" y1="142" x2="100" y2="160" stroke="#f4f4f4" stroke-width="1"/>
+          <line x1="40" y1="100" x2="58" y2="100" stroke="#f4f4f4" stroke-width="1"/>
+          <line x1="142" y1="100" x2="160" y2="100" stroke="#f4f4f4" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="heading">
+      <h1>HELLO <span class="glow">WORLD.</span></h1>
+      <p class="kicker">
+        <span class="matrix" aria-hidden="true">
+          <span></span><span></span><span class="off"></span><span></span><span class="off"></span><span></span><span></span>
+          <span></span><span class="off"></span><span></span><span class="off"></span><span></span><span class="off"></span><span></span>
+          <span></span><span></span><span></span><span class="off"></span><span></span><span></span><span></span>
+        </span>
+        nothing-inspired · static · deployed on railway
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="corner"></div><div class="label">Build</div><div class="value">static · html</div></div>
+      <div class="card"><div class="corner"></div><div class="label">Runtime</div><div class="value">node:serve</div></div>
+      <div class="card"><div class="corner"></div><div class="label">Host</div><div class="value">railway.app</div></div>
+    </div>
+
+    <footer>
+      <span>elitez · live test</span>
+      <span>ELIA-1034</span>
+    </footer>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+<script>
+  const c=document.getElementById('clock');
+  function tick(){
+    const d=new Date();
+    const pad=n=>String(n).padStart(2,'0');
+    c.textContent=`${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+  }
+  tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
